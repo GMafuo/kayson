@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Crimson_Text, DM_Sans, Roboto_Mono } from "next/font/google";
-import { artistLinks, siteUrl } from "@/lib/seo";
+import { artistLinks, pressArticles, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -50,21 +50,35 @@ export const metadata: Metadata = {
   },
 };
 
-const musicGroupJsonLd = {
+const artistJsonLd = {
   "@context": "https://schema.org",
-  "@type": "MusicGroup",
+  "@type": "Person",
+  "@id": `${siteUrl}/#kayson`,
   name: "Kayson",
+  alternateName: "Kayson Cassiaux",
   url: siteUrl,
   image: `${siteUrl}/kayson-figma/hero-image.jpg`,
+  jobTitle: "Auteur-compositeur-interprète",
   description:
-    "Kayson est un artiste indépendant originaire de Chartres, entre pop moderne et influences R&B contemporaines.",
-  genre: ["Pop", "R&B"],
+    "Kayson est un auteur-compositeur-interprète pop et R&B indépendant originaire de Chartres.",
+  nationality: { "@type": "Country", name: "France" },
+  homeLocation: { "@type": "Place", name: "Chartres, France" },
   sameAs: [
     artistLinks.spotify,
+    artistLinks.deezer,
+    artistLinks.youtube,
     artistLinks.instagram,
     artistLinks.tiktok,
-    artistLinks.youtube,
+    artistLinks.musicbrainz,
+    artistLinks.wikidata,
   ],
+  subjectOf: pressArticles.map((article) => ({
+    "@type": "NewsArticle",
+    headline: article.title,
+    url: article.url,
+    datePublished: article.date,
+    publisher: { "@type": "Organization", name: article.outlet },
+  })),
 };
 
 export default function RootLayout({
@@ -82,7 +96,7 @@ export default function RootLayout({
           type="application/ld+json"
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(musicGroupJsonLd),
+            __html: JSON.stringify(artistJsonLd),
           }}
         />
         {children}

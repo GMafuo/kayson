@@ -5,6 +5,7 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/animations/MotionPrimitives";
+import { pressArticles } from "@/lib/seo";
 
 const listeningUrl =
   "https://open.spotify.com/intl-fr/artist/592Fx192BSIFGTS9ldHXoI?si=sSMbXlYDQ92kZhmZAMjHHw";
@@ -203,8 +204,8 @@ export function AboutSection() {
           </h2>
           <div className="mt-10 max-w-[461px] space-y-0 text-[16px] leading-[1.4] tracking-[-0.08px] text-[#1a1a1a] md:text-[20px] md:tracking-[-0.1px]">
             <p>
-              Originaire de Chartres, Kayson est un artiste indépendant qui construit son
-              univers de A à Z. Écriture, composition, production, mixage, réalisation
+              Originaire de Chartres, Kayson est un auteur-compositeur-interprète indépendant
+              qui construit son univers de A à Z depuis 2023. Écriture, composition, production, mixage, réalisation
               vidéo : chaque création est imaginée et réalisée depuis son home studio.
             </p>
             <p>
@@ -333,6 +334,40 @@ export function DiscographySection() {
                 <ReleaseContent release={release} />
               </div>
             )}
+          </StaggerItem>
+        ))}
+      </StaggerContainer>
+    </section>
+  );
+}
+
+export function PressSection() {
+  return (
+    <section id="presse" className="site-container pb-[80px] md:pb-[120px]">
+      <Reveal className="border-t border-[var(--divider)] pb-[40px] pt-[17px] md:pb-[60px]">
+        <p className="font-mono text-[12px] leading-[1.4] tracking-[-0.12px] text-[var(--caption)]">
+          Presse
+        </p>
+        <h2 className="mt-[50px] font-serif text-[46px] leading-[0.9] tracking-[-1.38px] text-black md:text-[60px] md:tracking-[-1.8px]">
+          ILS EN PARLENT
+        </h2>
+      </Reveal>
+
+      <StaggerContainer className="grid gap-5 md:grid-cols-3">
+        {pressArticles.map((article) => (
+          <StaggerItem
+            as="article"
+            className="border-t border-[var(--divider)] py-10 pr-5"
+            key={article.url}
+          >
+            <p className="font-mono text-[12px] leading-[1.4] tracking-[-0.12px] text-[var(--caption)]">
+              {article.outlet} · <time dateTime={article.date}>{article.label}</time>
+            </p>
+            <h3 className="mt-6 font-serif text-[24px] leading-none tracking-[-0.72px] text-black">
+              <a href={article.url} target="_blank" rel="noreferrer" className="hover:underline">
+                {article.title}
+              </a>
+            </h3>
           </StaggerItem>
         ))}
       </StaggerContainer>

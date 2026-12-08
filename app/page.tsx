@@ -6,6 +6,7 @@ import {
   DiscographySection,
   Footer,
   HeroSection,
+  PressSection,
   QuoteSection,
   UniverseSection,
 } from "@/components/sections/HomeSections";
@@ -20,6 +21,7 @@ export default function Home() {
       <UniverseSection />
       <QuoteSection />
       <DiscographySection />
+      <PressSection />
       <ContactSection />
       <Footer />
     </main>
