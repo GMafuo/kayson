@@ -5,6 +5,9 @@ import { Reveal } from "@/components/animations/MotionPrimitives";
 export const metadata: Metadata = {
   title: "Mentions légales",
   description: "Mentions légales du site Kayson.",
+  alternates: {
+    canonical: "/mentions-legales",
+  },
 };
 
 export default function MentionsLegalesPage() {
