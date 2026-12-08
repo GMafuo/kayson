@@ -35,9 +35,34 @@ const universeItems = [
 
 const releases = [
   {
+    image: "https://cdn-images.dzcdn.net/images/cover/846e0097916851884a99fd1f6ee5f39d/1000x1000-000000-80-0-0.jpg",
+    title: "Atterrissage",
+    meta: "Single • 2026",
+    href: "https://open.spotify.com/album/7g6AVJgxwQW3cdAbotto85",
+  },
+  {
+    image: "https://cdn-images.dzcdn.net/images/cover/b11a4d02bee9483b6fa390c8f4825959/1000x1000-000000-80-0-0.jpg",
+    title: "Pansement",
+    meta: "Single • 2026",
+    href: "https://open.spotify.com/album/3s41wroQd7xkpxlE0PX31V",
+  },
+  {
+    image: "https://cdn-images.dzcdn.net/images/cover/3eff0b5798b25ffcd2e9ae6834429ec0/1000x1000-000000-80-0-0.jpg",
+    title: "Amsterdam",
+    meta: "Single • 2026",
+    href: "https://open.spotify.com/album/1gvxbyeFkbMMIVofPSYzag",
+  },
+  {
+    image: "https://cdn-images.dzcdn.net/images/cover/82fd7f0271d14e752a3376f443e516e2/1000x1000-000000-80-0-0.jpg",
+    title: "Phénomène",
+    meta: "Single • 2026",
+    href: "https://open.spotify.com/album/1mtW5VtQWPS3RCse31ZlwO",
+  },
+  {
     image: "/kayson-figma/cover-01.jpg",
     title: "Pleine lune",
     meta: "Single • 2026",
+    href: "https://open.spotify.com/album/7aUwZPIjbAuB82uxwgApvf",
   },
   {
     image: "/kayson-figma/cover-02.jpg",

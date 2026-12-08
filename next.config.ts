@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [new URL("https://cdn-images.dzcdn.net/images/cover/**")],
+  },
 };
 
 export default nextConfig;
