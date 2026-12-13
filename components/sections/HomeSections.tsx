@@ -35,6 +35,12 @@ const universeItems = [
 
 const releases = [
   {
+    image: "https://cdn-images.dzcdn.net/images/cover/fd7f5102b3b75edce61703bd174dacf7/1000x1000-000000-80-0-0.jpg",
+    title: "Pas beau",
+    meta: "Single • 2026",
+    href: "https://open.spotify.com/album/2u2uSMawqcAQEr6URVDRS9",
+  },
+  {
     image: "https://cdn-images.dzcdn.net/images/cover/846e0097916851884a99fd1f6ee5f39d/1000x1000-000000-80-0-0.jpg",
     title: "Atterrissage",
     meta: "Single • 2026",
