@@ -20,6 +20,7 @@ export const studioEntries: StudioEntry[] = [
   { id: "08", label: "Studio 08", background: "#A31B19", foreground: "#FFFCF4" },
   { id: "09", label: "Studio 09", background: "#FEBBD9", foreground: "#2A1A20" },
   { id: "10", label: "Studio 10", background: "#E5E000", foreground: "#1A1A1A" },
+  { id: "12", label: "Studio 12", background: "#FFFCF4", foreground: "#1A1A1A" },
 ];
 
 export const coverEntry: StudioEntry = {
