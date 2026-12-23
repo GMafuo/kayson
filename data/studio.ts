@@ -56,6 +56,20 @@ export const chapitre04: StudioEntry = {
   listen: "https://open.spotify.com/album/1gvxbyeFkbMMIVofPSYzag",
 };
 
+export const chapitre05: StudioEntry = {
+  id: "05",
+  path: "/studio/05",
+  label: "Studio 05",
+  title: "Dis-moi tout",
+  bookPage: 39,
+  background: "#2d2770",
+  foreground: "#f3f1fb",
+  accent: "#bdb7ee",
+  videoTitle: "Comment j'ai créé le son",
+  video: null,
+  // À la sortie du titre, ajouter ici `listen: "https://open.spotify.com/…"` : le bouton « Écouter Dis-moi tout » apparaît alors.
+};
+
 export const chapitre06: StudioEntry = {
   id: "06",
   path: "/studio/06",

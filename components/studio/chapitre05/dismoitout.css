@@ -1,0 +1,14 @@
+/* Page 05, « Dis-moi tout » : violet nuit et gaze, comme les pages 34 à 39 du livre. */
+.dm { height: 365svh; }
+.dm-stage { color: #f3f1fb; background: radial-gradient(95% 65% at 50% 52%, #453d9c, #2d2770 58%, #1f1a52); }
+.dm-stage .dm-titre { position: absolute; z-index: 0; inset: 62px 0 auto; margin: 0; text-align: center; text-transform: uppercase; color: #bdb7ee; font-size: min(17vw, 24svh); line-height: 1; white-space: nowrap; transform-origin: 50% 0; scale: 1 2; }
+/* La phrase encadre la scène : au-dessus puis au-dessous. */
+.dm-stage .pp-say { left: 0; right: 0; max-width: none; margin: 0; text-align: center; font-size: min(11.5vw, 11svh); line-height: 1.1; }
+.dm-stage .dm-0 { top: 12svh; }
+.dm-stage .dm-1 { top: auto; bottom: 11svh; }
+
+@media (min-aspect-ratio: 1/1) {
+  .dm-stage .dm-titre { top: max(7svh, 46px); font-size: min(17.5vw, 36svh); scale: 1 1.2; }
+  .dm-stage .dm-0 { top: 8svh; }
+  .dm-stage .dm-1 { bottom: 8svh; }
+}
