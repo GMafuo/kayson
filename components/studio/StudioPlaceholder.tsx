@@ -1,6 +1,6 @@
-import type { StudioEntry } from "@/data/studio";
+import type { PlaceholderEntry } from "@/data/studio";
 
-export function StudioPlaceholder({ entry }: { entry: StudioEntry }) {
+export function StudioPlaceholder({ entry }: { entry: PlaceholderEntry }) {
   return (
     <main
       className="flex min-h-screen flex-col items-center justify-center px-6 text-center"

@@ -1,0 +1,47 @@
+/* « Ne t'inquiète pas » : la chute. Mobile d'abord, tout limité à .c1. */
+.c1 { position: relative; }
+.c1-home { position: absolute; z-index: 20; top: 8px; right: var(--pad); padding: 10px 0; min-height: 44px; font-weight: 600; color: #fff; }
+.c1 .st-gesture { --panel: #c9c3bc; --panel-ink: #3a170d; }
+
+/* ---------- La chute ---------- */
+.c1-chute { --play: #c9c3bc; }
+.c1-chute .c1-home { color: #3a170d; }
+.c1-chute .st-gesture { --panel: #3a170d; --panel-ink: #e6e1da; }
+.c1-chute .g-promise > img { filter: invert(1) brightness(0.88); }
+.ch { height: 697svh; }
+.ch-stage { --stretch: 1; background: var(--bg); position: sticky; top: 0; height: 100svh; min-height: 320px; overflow: hidden; }
+.ch-title { position: absolute; inset: 52px var(--pad) auto; font-family: var(--font-archivo), Arial, sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; font-size: min(12.3vw, 19svh); }
+.ch-title span { display: block; width: max-content; }
+.ch-title span:nth-child(3) { margin-left: auto; }
+.ch-word { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--pad); visibility: hidden; }
+.ch-word[style] { visibility: visible; }
+.ch-word[data-side="right"] { justify-content: flex-end; text-align: right; }
+.ch-word p { max-width: 9.5em; font-family: var(--font-archivo), Arial, sans-serif; font-stretch: 118%; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; font-size: calc(min(6.4vw, 9svh, 64px) * var(--size)); transform: scaleY(var(--stretch)); text-wrap: balance; }
+/* Brun sur le gris, clair sur la silhouette : le mot reste lisible partout. */
+.ch-word[data-near="true"] { z-index: 3; color: #8facaf; mix-blend-mode: difference; }
+.ch-body { position: absolute; z-index: 2; top: 66%; left: 50%; --w: min(138vw, 118svh, 960px); width: var(--w); margin-left: calc(var(--w) / -2); margin-top: calc(var(--w) / -2); will-change: transform; }
+.ch-drop { position: relative; }
+.ch-body img { display: block; width: 100%; max-width: none; height: auto; }
+.ch-body canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.ch-body canvas[data-ready] + img { opacity: 0; }
+.ch-hands { --h: max(104vw, min(104svh, 168vw)); position: absolute; z-index: 4; top: 50%; left: 50%; width: var(--h); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--h) / -2); visibility: hidden; }
+.ch-hands img, .ch-hands canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.ch-hands canvas[data-ready] + img { opacity: 0; }
+.ch-promise { position: absolute; z-index: 5; inset: 56px var(--pad) auto; font-family: var(--font-archivo), Arial, sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-size: min(18.5vw, 30svh); color: #8facaf; mix-blend-mode: difference; transform-origin: 0 50%; visibility: hidden; }
+.ch-end { position: absolute; z-index: 5; right: var(--pad); bottom: 28px; width: min(56vw, 340px); font-size: clamp(17px, 2.4vw, 24px); font-weight: 600; line-height: 1.3; visibility: hidden; }
+.ch-hint { position: absolute; inset: auto 0 18px; text-align: center; font-weight: 700; }
+
+/* Téléphone couché : tout tient dans une fenêtre basse. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .ch-hint { right: auto; left: var(--pad); }
+  .ch-title { inset-block-start: 12px; font-size: min(11vw, 24svh); }
+}
+@media (min-width: 800px) and (min-height: 561px) {
+  .ch-title { font-size: min(12.2vw, 25svh); }
+}
+/* Écran large : les poings occupent le haut, le mot se pose dans le vide sous le bras droit. */
+@media (min-aspect-ratio: 7/8) {
+  .ch-stage { --promise: min(13.5vw, 22svh); --end: clamp(15px, 2.7svh, 24px); }
+  .ch-promise { inset: auto var(--pad) calc(max(16px, 3.5svh) + var(--end) * 3.1) auto; font-size: var(--promise); line-height: 0.8; transform-origin: 100% 100%; }
+  .ch-end { bottom: max(16px, 3.5svh); width: calc(var(--promise) * 4.03); font-size: var(--end); }
+}
