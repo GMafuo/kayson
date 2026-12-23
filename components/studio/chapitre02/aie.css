@@ -1,0 +1,23 @@
+/* « Aïe » : crème, orange et trame noire, comme les pages 18 et 19 du livre. */
+.ai { height: 720svh; }
+.ai-stage { --cream: #fbf7f0; --rust: #c8500f; position: sticky; top: 0; height: 100svh; min-height: 320px; overflow: hidden; background: var(--cream); color: var(--rust); font-family: var(--font-anton), Impact, sans-serif; }
+.ai-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.ai-title { position: absolute; z-index: 1; left: 0; right: 0; top: 64px; text-align: center; font-size: min(22.4vw, 42svh); line-height: 1; white-space: nowrap; transform-origin: 50% 0; }
+.ai-flash { position: absolute; inset: 0; z-index: 1; background: var(--rust); color: var(--cream); visibility: hidden; clip-path: inset(0 0 0 0); }
+.ai-cri { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; gap: 0.02em; font-size: min(60vw, 34svh); line-height: 1.1; padding-top: 52px; }
+.ai-cri span { display: block; transform-origin: 50% 88%; }
+.ai-score { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 72px var(--pad) 40px; font-size: min(15vw, 17svh); line-height: 1.12; }
+.ai-score span { display: flex; justify-content: space-between; gap: 0.3em; visibility: hidden; }
+.ai-score b { font-weight: 400; }
+.ai-say { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); top: 72px; max-width: 13em; font-size: min(10.4vw, 11svh, 76px); line-height: 1.16; text-wrap: balance; visibility: hidden; }
+.ai-say small { display: block; margin-top: 0.7em; max-width: 24em; color: #a84009; font: 600 clamp(16px, 2.1svh, 21px) / 1.35 var(--font-archivo), Arial, sans-serif; }
+.ai-hint { position: absolute; z-index: 3; inset: auto 0 18px; text-align: center; color: #a84009; font: 700 16px/1.3 var(--font-archivo), Arial, sans-serif; }
+.c2-home { position: absolute; z-index: 20; top: 8px; right: var(--pad); padding: 10px 0; min-height: 44px; font-weight: 600; color: #a84009; }
+.c2-aie { --play: #c8500f; }
+@media (min-aspect-ratio: 1/1) {
+  .ai-say { max-width: 5.6em; top: 50%; translate: 0 -50%; font-size: min(6.2vw, 12svh, 92px); }
+  .ai-say small { max-width: 17em; }
+  .ai-soir, .ai-diner { top: 9svh; translate: none; max-width: 8.6em; font-size: min(5vw, 9.5svh, 76px); }
+  .ai-cri { align-items: flex-end; font-size: min(60vw, 66svh); line-height: 1; padding: 0 0 0.02em; }
+  .ai-title { top: max(5svh, 46px); font-size: min(21.6vw, 44svh); }
+}

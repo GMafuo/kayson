@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
+const img = (name: string) => `/mosaique/${name}.webp`;
+
 function Promise01() {
   const [text, setText] = useState("");
   const [kept, setKept] = useState(false);
@@ -72,11 +74,43 @@ function Promise01() {
   );
 }
 
+function Bandage02() {
+  const [count, setCount] = useState(0);
+  const done = count >= 3;
+  function add() {
+    if (done) return;
+    setCount(count + 1);
+  }
+  return (
+    <div className="g-bandage" data-count={count}>
+      <button type="button" className="g-torn" onClick={add} aria-label="Poser un pansement sur la photo">
+        <span className="g-half is-left" style={{ backgroundImage: `url(${img("02-etreinte")})` }} />
+        <span className="g-half is-right" style={{ backgroundImage: `url(${img("02-etreinte")})` }} />
+        {[0, 1, 2].map((i) => (
+          <span key={i} className={`g-strip s${i}${i < count ? " is-on" : ""}`} />
+        ))}
+      </button>
+      <p className="g-status" aria-live="polite">
+        {done
+          ? "Ça ne guérit pas tout. Mais ça tient."
+          : count === 0
+            ? "Trois pansements dans la poche."
+            : `Encore ${3 - count}.`}
+      </p>
+    </div>
+  );
+}
+
 const gestures: Record<string, { title: string; text: string; node: React.ReactNode }> = {
   "01": {
     title: "Fais une promesse",
     text: "J'en ai fait une à ma mère, et le morceau est né. À toi.",
     node: <Promise01 />,
+  },
+  "02": {
+    title: "Répare la photo",
+    text: "Touche-la pour poser un pansement là où ça s'est déchiré.",
+    node: <Bandage02 />,
   },
 };
 

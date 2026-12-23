@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Chapitre01 } from "@/components/studio/chapitre01/Chapitre01";
+import { Chapitre02 } from "@/components/studio/chapitre02/Chapitre02";
 import { StudioPlaceholder } from "@/components/studio/StudioPlaceholder";
-import { chapitre01, getStudioEntry, studioEntries } from "@/data/studio";
+import { chapitre01, chapitre02, getStudioEntry, studioEntries } from "@/data/studio";
 
 // Seules les pages 01 à 10 existent ; toute autre adresse renvoie une 404.
 export const dynamicParams = false;
@@ -17,7 +18,8 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  if (id === chapitre01.id) return { title: `${chapitre01.title} (${chapitre01.label})` };
+  const open = [chapitre01, chapitre02].find((entry) => entry.id === id);
+  if (open) return { title: `${open.title} (${open.label})` };
   const entry = getStudioEntry(id);
   return { title: entry ? entry.label : "Studio" };
 }
@@ -29,6 +31,7 @@ export default async function StudioPage({
 }) {
   const { id } = await params;
   if (id === chapitre01.id) return <Chapitre01 entry={chapitre01} />;
+  if (id === chapitre02.id) return <Chapitre02 entry={chapitre02} />;
   const entry = getStudioEntry(id);
   if (!entry) notFound();
   return <StudioPlaceholder entry={entry} />;

@@ -61,7 +61,7 @@ export function getStudioEntry(id: string) {
   return studioEntries.find((entry) => entry.id === id);
 }
 
-/** Premier chapitre ouvert aux lecteurs. */
+/** Chapitres ouverts aux lecteurs. */
 export const chapitre01: StudioEntry = {
   id: "01",
   path: "/studio/01",
@@ -73,4 +73,18 @@ export const chapitre01: StudioEntry = {
   accent: "#c9c3bc",
   videoTitle: "Comment j'ai créé le son",
   video: null,
+};
+
+export const chapitre02: StudioEntry = {
+  id: "02",
+  path: "/studio/02",
+  label: "Studio 02",
+  title: "Pansement",
+  bookPage: 21,
+  background: "#c8500f",
+  foreground: "#fffaf2",
+  accent: "#1c0f08",
+  videoTitle: "Comment j'ai créé le son",
+  video: null,
+  listen: "https://open.spotify.com/album/3s41wroQd7xkpxlE0PX31V",
 };
