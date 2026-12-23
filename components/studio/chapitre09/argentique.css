@@ -1,0 +1,18 @@
+/* Page 09, « Argentique » : le rose et le blanc des pages 58 à 63 du livre. */
+.ar { height: 370svh; }
+.ar-stage { background: #cb8ba6; color: #2a1420; }
+.ar-titre { position: absolute; z-index: 1; inset: 0; margin: 0; color: #fff; text-transform: uppercase; line-height: 1; }
+.ar-titre span { position: absolute; left: 0; right: 0; text-align: center; font-size: min(40vw, 25svh); transform: scaleY(1.2); }
+.ar-titre span:first-child { top: max(11svh, 68px); }
+.ar-titre span:last-child { bottom: 10svh; }
+/* Les paroles sur une étiquette de papier, comme sous les tirages du livre. */
+.ar-stage .pp-say { top: auto; bottom: 7svh; left: 0; right: 0; max-width: none; margin: 0; text-align: center; font-size: min(6.7vw, 7svh, 52px); line-height: 1; }
+.ar-stage b { display: inline-block; padding: 0.3em 0.6em 0.36em; background: #fffaf7; color: #2a1420; font-weight: 400; }
+[data-chapter="09"] .c3-home { color: #2a1420; background: #fffaf7; padding: 10px 14px; }
+
+@media (min-aspect-ratio: 1/1) {
+  .ar-titre span { top: 0; bottom: 0; height: fit-content; margin-block: auto; width: 38%; font-size: min(14.6vw, 52svh); transform: scaleY(1.5); }
+  .ar-titre span:first-child { top: 0; right: auto; }
+  .ar-titre span:last-child { bottom: 0; left: auto; }
+  .ar-stage .pp-say { top: auto; bottom: 7svh; right: 54%; height: auto; max-width: none; margin: 0; font-size: min(3vw, 9svh, 56px); }
+}

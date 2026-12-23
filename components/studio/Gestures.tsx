@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const img = (name: string) => `/mosaique/${name}.webp`;
 
@@ -351,6 +351,48 @@ function Boarding07() {
   );
 }
 
+function Polaroid09() {
+  const [progress, setProgress] = useState(0);
+  const last = useRef<{ x: number; y: number } | null>(null);
+  function add(amount: number) {
+    const next = Math.min(100, progress + amount);
+    setProgress(next);
+  }
+  function move(event: PointerEvent) {
+    if (last.current) {
+      const distance = Math.hypot(event.clientX - last.current.x, event.clientY - last.current.y);
+      add(distance / 28);
+    }
+    last.current = { x: event.clientX, y: event.clientY };
+  }
+  const done = progress >= 100;
+  return (
+    <div className="g-polaroid">
+      <div
+        className="g-print"
+        onPointerMove={move}
+        onPointerLeave={() => (last.current = null)}
+        onPointerUp={() => (last.current = null)}
+        style={{ rotate: done ? "-2deg" : `${Math.sin(progress * 1.3) * 4}deg` }}
+      >
+        <div className="g-print-photo">
+          <Image src={img("09-planche")} alt="Planche de polaroids de Kayson" fill sizes="340px" />
+          <span className="g-chem" style={{ opacity: 1 - progress / 100 }} />
+        </div>
+        <p>{done ? "comme une photo argentique" : "J'attends pour te voir"}</p>
+      </div>
+      {!done && (
+        <button type="button" className="st-button" onClick={() => add(13)}>
+          Secouer
+        </button>
+      )}
+      <p className="g-status" aria-live="polite">
+        {done ? "La voilà." : "Frotte la photo ou secoue-la. Doucement, elle arrive."}
+      </p>
+    </div>
+  );
+}
+
 const gestures: Record<string, { title: string; text: string; node: React.ReactNode }> = {
   "01": {
     title: "Fais une promesse",
@@ -381,6 +423,11 @@ const gestures: Record<string, { title: string; text: string; node: React.ReactN
     title: "Embarque",
     text: "Le vol ATT-07 est déjà en l'air, mais il reste une place.",
     node: <Boarding07 />,
+  },
+  "09": {
+    title: "Développe la photo",
+    text: "Une photo argentique, on ne la voit pas tout de suite.",
+    node: <Polaroid09 />,
   },
 };
 

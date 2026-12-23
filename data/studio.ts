@@ -97,6 +97,19 @@ export const chapitre07: StudioEntry = {
   listen: "https://open.spotify.com/album/7g6AVJgxwQW3cdAbotto85",
 };
 
+export const chapitre09: StudioEntry = {
+  id: "09",
+  path: "/studio/09",
+  label: "Studio 09",
+  title: "Argentique",
+  bookPage: 63,
+  background: "#dfa3c5",
+  foreground: "#2a1420",
+  accent: "#fff7fa",
+  videoTitle: "Comment j'ai créé le son",
+  video: null,
+};
+
 /** Page en attente : « Bientôt disponible ». */
 export type PlaceholderEntry = {
   id: string;
