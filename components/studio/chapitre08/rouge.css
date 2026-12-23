@@ -1,0 +1,5 @@
+/* Page 08, « Rouge » : un mot en braise, des mains qui sortent du noir. */
+.ma { height: 310svh; }
+.ma-stage { background: #0b0405; }
+.ma-lueur { position: absolute; inset: 0; background: radial-gradient(95% 62% at 50% 50%, #8c1610, #4a0c09 45%, #1d0605 78%, transparent); }
+.ma-stage .ma-mot { position: absolute; z-index: 1; inset: 0; height: fit-content; margin: auto; color: #ec2418; font-size: min(38vw, 40svh); }

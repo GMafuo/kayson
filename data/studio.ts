@@ -97,6 +97,19 @@ export const chapitre07: StudioEntry = {
   listen: "https://open.spotify.com/album/7g6AVJgxwQW3cdAbotto85",
 };
 
+export const chapitre08: StudioEntry = {
+  id: "08",
+  path: "/studio/08",
+  label: "Studio 08",
+  title: "Rouge",
+  bookPage: 57,
+  background: "#8c1c18",
+  foreground: "#fbf1ee",
+  accent: "#f0b7ad",
+  videoTitle: "Comment j'ai créé le son",
+  video: null,
+};
+
 export const chapitre09: StudioEntry = {
   id: "09",
   path: "/studio/09",
