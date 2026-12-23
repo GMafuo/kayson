@@ -123,6 +123,20 @@ export const chapitre09: StudioEntry = {
   video: null,
 };
 
+export const chapitre10: StudioEntry = {
+  id: "10",
+  path: "/studio/10",
+  label: "Studio 10",
+  title: "Pas beau",
+  bookPage: 66,
+  background: "#ba9c47",
+  foreground: "#1c1a08",
+  accent: "#ffffff",
+  videoTitle: "Comment j'ai créé le son",
+  video: null,
+  listen: "https://open.spotify.com/album/2u2uSMawqcAQEr6URVDRS9",
+};
+
 /** Page en attente : « Bientôt disponible ». */
 export type PlaceholderEntry = {
   id: string;

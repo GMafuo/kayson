@@ -1,0 +1,17 @@
+/* Page 10, « Pas beau » : une fleur grise prend vie, puis tout devient doré comme les pages 64 à 66 du livre. */
+.pb { height: 295svh; }
+.pb-stage { background: #969592; color: #1c1a08; }
+/* Un halo derrière la fleur ; il s'éteint quand le doré arrive, pour rejoindre la suite de la page sans raccord. */
+.pb-stage::before { content: ""; position: absolute; inset: 0; opacity: var(--halo, 1); background: radial-gradient(circle at 50% 42%, rgb(255 246 214 / 0.2), transparent 45%), radial-gradient(circle at 50% 42%, transparent 40%, rgb(0 0 0 / 0.34)); }
+.pb-titre { position: absolute; z-index: 1; inset: 0; margin: 0; color: #f1efeb; text-transform: uppercase; line-height: 1; pointer-events: none; }
+.pb-titre span { position: absolute; left: 0; right: 0; text-align: center; font-size: min(46vw, 24svh); transform: scaleY(1.2); }
+.pb-titre span:first-child { top: max(9svh, 60px); }
+.pb-titre span:last-child { bottom: 6svh; }
+.pb-stage .pp-say { top: 0; bottom: 0; left: var(--pad); right: var(--pad); height: fit-content; max-width: none; margin: auto; text-align: center; font-size: min(13vw, 12svh, 104px); line-height: 1.12; }
+[data-chapter="10"] .c3-home { color: #f1efeb; }
+
+@media (min-aspect-ratio: 1/1) {
+  .pb-titre span { top: 0; bottom: 0; height: fit-content; margin-block: auto; width: 30%; font-size: min(13.5vw, 46svh); transform: scaleY(1.5); }
+  .pb-titre span:first-child { top: 0; right: auto; }
+  .pb-titre span:last-child { bottom: 0; left: auto; }
+}

@@ -9,8 +9,9 @@ import { Chapitre06 } from "@/components/studio/chapitre06/Chapitre06";
 import { Chapitre07 } from "@/components/studio/chapitre07/Chapitre07";
 import { Chapitre08 } from "@/components/studio/chapitre08/Chapitre08";
 import { Chapitre09 } from "@/components/studio/chapitre09/Chapitre09";
+import { Chapitre10 } from "@/components/studio/chapitre10/Chapitre10";
 import { StudioPlaceholder } from "@/components/studio/StudioPlaceholder";
-import { chapitre01, chapitre02, chapitre03, chapitre04, chapitre05, chapitre06, chapitre07, chapitre08, chapitre09, getStudioEntry, studioEntries } from "@/data/studio";
+import { chapitre01, chapitre02, chapitre03, chapitre04, chapitre05, chapitre06, chapitre07, chapitre08, chapitre09, chapitre10, getStudioEntry, studioEntries } from "@/data/studio";
 
 // Seules les pages 01 à 10 existent ; toute autre adresse renvoie une 404.
 export const dynamicParams = false;
@@ -25,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const open = [chapitre01, chapitre02, chapitre03, chapitre04, chapitre05, chapitre06, chapitre07, chapitre08, chapitre09].find((entry) => entry.id === id);
+  const open = [chapitre01, chapitre02, chapitre03, chapitre04, chapitre05, chapitre06, chapitre07, chapitre08, chapitre09, chapitre10].find((entry) => entry.id === id);
   if (open) return { title: `${open.title} (${open.label})` };
   const entry = getStudioEntry(id);
   return { title: entry ? entry.label : "Studio" };
@@ -46,6 +47,7 @@ export default async function StudioPage({
   if (id === chapitre07.id) return <Chapitre07 entry={chapitre07} />;
   if (id === chapitre08.id) return <Chapitre08 entry={chapitre08} />;
   if (id === chapitre09.id) return <Chapitre09 entry={chapitre09} />;
+  if (id === chapitre10.id) return <Chapitre10 entry={chapitre10} />;
   const entry = getStudioEntry(id);
   if (!entry) notFound();
   return <StudioPlaceholder entry={entry} />;
