@@ -1,0 +1,16 @@
+/* Page 06, « Rooftop » : encre blanche sur noir, comme les pages 40 à 45 du livre. */
+.ro { height: 393svh; }
+.ro-stage { color: #f2efeb; background: #070707; }
+/* Le titre en texte n'apparaît que le temps du chargement, ou sans 3D. */
+.ro-stage .ro-titre { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; margin: 0; text-transform: uppercase; font-size: 24vw; line-height: 1; scale: 1 2.4; transition: opacity 0.3s; }
+.ro-stage canvas[data-ready] ~ .ro-titre { opacity: 0; }
+.ro-stage .pp-say { left: 0; right: 0; max-width: none; margin: 0; text-align: center; font-size: min(11.5vw, 10svh); line-height: 1.1; }
+.ro-stage .ro-0 { top: 13svh; }
+.ro-stage .ro-1 { top: auto; bottom: 5svh; }
+
+@media (min-aspect-ratio: 1/1) {
+  .ro-stage .ro-titre { font-size: 25vw; scale: 1 1.2; }
+  .ro-stage .pp-say { font-size: min(6vw, 10svh); }
+  .ro-stage .ro-0 { top: 9svh; }
+  .ro-stage .ro-1 { bottom: 3svh; }
+}

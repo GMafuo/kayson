@@ -246,6 +246,48 @@ function Clock04() {
   );
 }
 
+function Stairs06() {
+  const [steps, setSteps] = useState(0);
+  const climbed = useRef(0);
+  const hold = useHold((delta) => {
+    climbed.current = Math.min(72, climbed.current + delta * 11);
+    setSteps(Math.floor(climbed.current));
+  });
+  const top = steps >= 72;
+  return (
+    <div className="g-stairs" style={{ "--p": steps / 72 } as React.CSSProperties}>
+      <div className="g-city" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, i) => (
+          <i key={i} style={{ height: `${28 + ((i * 37) % 52)}%` }} />
+        ))}
+      </div>
+      {top ? (
+        <div className="g-invite" aria-live="polite">
+          <p className="g-invite-title">Ce soir</p>
+          <dl>
+            <dt>Lieu</dt>
+            <dd>Dernier étage</dd>
+            <dt>Heure</dt>
+            <dd>23h</dd>
+            <dt>Tenue exigée</dt>
+            <dd>Quelque chose qui brille</dd>
+            <dt>Fin</dt>
+            <dd>Non prévue</dd>
+          </dl>
+        </div>
+      ) : (
+        <div className="g-climb">
+          <p className="g-count">{steps}</p>
+          <p>marches sur 72</p>
+          <button type="button" className="st-button" {...hold.bind}>
+            Maintenir pour monter
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const gestures: Record<string, { title: string; text: string; node: React.ReactNode }> = {
   "01": {
     title: "Fais une promesse",
@@ -266,6 +308,11 @@ const gestures: Record<string, { title: string; text: string; node: React.ReactN
     title: "Arrête le temps",
     text: "Au Street Art Museum, tout débordait autour de cette horloge. Tiens-la cinq secondes.",
     node: <Clock04 />,
+  },
+  "06": {
+    title: "Monte jusqu'au toit",
+    text: "Pas d'ascenseur. Quelqu'un t'attend en haut.",
+    node: <Stairs06 />,
   },
 };
 
