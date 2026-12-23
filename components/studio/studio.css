@@ -212,10 +212,13 @@ label.st-button:focus-within { outline: 3px solid currentColor; outline-offset: 
   isolation: isolate;
   overflow: hidden;
 }
-.g-heart img { position: absolute; bottom: 0; left: 50%; height: 88%; width: auto; max-width: none; transform: translateX(-50%); }
-.g-heart button[data-hit="true"] img { transform: translateX(-64%); }
+.g-heart img { position: absolute; inset: 0; margin: auto; height: 60%; width: auto; max-width: none; transform-origin: 50% 90%; }
+.g-heart img.is-gauche { animation: g-coup-gauche 0.34s ease-out; }
+.g-heart img.is-droite { animation: g-coup-droite 0.34s ease-out; }
+@keyframes g-coup-gauche { 25% { transform: translateY(-4%) rotate(-13deg) scale(1.3); } }
+@keyframes g-coup-droite { 25% { transform: translateY(-4%) rotate(13deg) scale(1.3); } }
 .g-heart-word { position: absolute; z-index: -1; inset: 0; display: grid; place-items: center; color: var(--bg); font: 400 clamp(104px, 32vw, 158px) / 1 var(--font-anton), Impact, sans-serif; white-space: nowrap; transform: scaleY(2); }
-.g-heart-word.is-idle { display: flex; justify-content: space-between; align-items: center; font-size: clamp(52px, 17vw, 72px); }
+.g-heart-word.is-idle { display: flex; justify-content: space-between; align-items: center; font-size: clamp(44px, 14vw, 60px); }
 .g-ring { position: absolute; z-index: -2; inset: 12%; border-radius: 50%; }
 .g-ring.is-on { animation: g-beat 0.45s ease-out; background: var(--ac); opacity: 0; }
 @keyframes g-beat { from { opacity: 0.5; transform: scale(0.5); } to { opacity: 0; transform: scale(1.35); } }
@@ -327,7 +330,7 @@ label.st-button:focus-within { outline: 3px solid currentColor; outline-offset: 
   .st-hero:not(.is-bare) .st-stretch svg { height: 100%; }
   .st-hero-art { grid-column: 2; grid-row: 1 / -1; margin: 0; }
   .st-lyric { padding: 0 32px 36px var(--pad); font-size: 21px; }
-  .st-home, .st-hero:not(:has(.st-lyric)):not(.is-bare) .st-home { bottom: auto; top: 18px; padding: 8px 14px; background: var(--bg); color: var(--fg); }
+  .st-home, .st-hero:not(:has(.st-lyric)):not(.is-bare) .st-home { bottom: auto; top: 18px; min-height: 44px; padding: 10px 14px; background: var(--bg); color: var(--fg); }
   .st-hero.is-bare h1 { padding-right: var(--pad); }
   [data-chapter="01"] .st-hero h1 { padding-top: 13svh; }
   [data-chapter="03"] .st-hero { display: block; }

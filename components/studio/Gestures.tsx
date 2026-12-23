@@ -101,6 +101,50 @@ function Bandage02() {
   );
 }
 
+function Heart03() {
+  const [taps, setTaps] = useState<number[]>([]);
+  const recent = taps.slice(-8);
+  const bpm =
+    recent.length > 3
+      ? Math.round((60000 * (recent.length - 1)) / (recent[recent.length - 1] - recent[0]))
+      : 0;
+  function tap(now: number) {
+    // Après deux secondes de silence, on repart d'un nouveau rythme.
+    const next = taps.length && now - taps[taps.length - 1] > 2000 ? [now] : [...taps, now];
+    setTaps(next);
+  }
+  return (
+    <div className="g-heart">
+      <button type="button" onClick={(event) => tap(event.timeStamp)}>
+        <span key={taps.length} className={taps.length ? "g-ring is-on" : "g-ring"} aria-hidden="true" />
+        {/* Un coup sur deux part de l'autre côté : changer de nom d'animation la relance à chaque tape. */}
+        <Image
+          src={img("poumpoum/gant")}
+          alt=""
+          width={480}
+          height={914}
+          sizes="200px"
+          className={taps.length ? (taps.length % 2 ? "is-gauche" : "is-droite") : undefined}
+        />
+        {taps.length ? (
+          <span className="g-heart-word">Poum</span>
+        ) : (
+          <span className="g-heart-word is-idle">
+            <span>Tape</span> <span>ici</span>
+          </span>
+        )}
+      </button>
+      <p className="g-status">
+        {bpm
+          ? `${bpm} battements par minute`
+          : taps.length
+            ? "Continue, je compte."
+            : "Pose deux doigts sur ton cou, et tape au même rythme."}
+      </p>
+    </div>
+  );
+}
+
 const gestures: Record<string, { title: string; text: string; node: React.ReactNode }> = {
   "01": {
     title: "Fais une promesse",
@@ -111,6 +155,11 @@ const gestures: Record<string, { title: string; text: string; node: React.ReactN
     title: "Répare la photo",
     text: "Touche-la pour poser un pansement là où ça s'est déchiré.",
     node: <Bandage02 />,
+  },
+  "03": {
+    title: "À quel rythme bat ton cœur ?",
+    text: "Huit coups suffisent pour le savoir.",
+    node: <Heart03 />,
   },
 };
 
