@@ -42,6 +42,20 @@ export const chapitre03: StudioEntry = {
   // À la sortie du titre, ajouter ici `listen: "https://open.spotify.com/…"` : le bouton « Écouter Poum Poum » apparaît alors.
 };
 
+export const chapitre04: StudioEntry = {
+  id: "04",
+  path: "/studio/04",
+  label: "Studio 04",
+  title: "Amsterdam",
+  bookPage: 32,
+  background: "#4f4d22",
+  foreground: "#f4f3ea",
+  accent: "#ec9050",
+  videoTitle: "Comment j'ai créé le son",
+  video: null,
+  listen: "https://open.spotify.com/album/1gvxbyeFkbMMIVofPSYzag",
+};
+
 /** Page en attente : « Bientôt disponible ». */
 export type PlaceholderEntry = {
   id: string;

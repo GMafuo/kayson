@@ -1,9 +1,53 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const img = (name: string) => `/mosaique/${name}.webp`;
+
+/** Suit un appui prolongé, au doigt, à la souris ou au clavier. */
+function useHold(onTick: (seconds: number) => void) {
+  const [holding, setHolding] = useState(false);
+  const tick = useRef(onTick);
+  useEffect(() => {
+    tick.current = onTick;
+  });
+  useEffect(() => {
+    if (!holding) return;
+    let frame = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      tick.current((now - last) / 1000);
+      last = now;
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    const stop = () => setHolding(false);
+    window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
+    window.addEventListener("blur", stop);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
+      window.removeEventListener("blur", stop);
+    };
+  }, [holding]);
+  return {
+    holding,
+    bind: {
+      onPointerDown: () => setHolding(true),
+      onContextMenu: (event: { preventDefault: () => void }) => event.preventDefault(),
+      onKeyDown: (event: { key: string; preventDefault: () => void }) => {
+        if (event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          setHolding(true);
+        }
+      },
+      onKeyUp: () => setHolding(false),
+    },
+  };
+}
 
 function Promise01() {
   const [text, setText] = useState("");
@@ -145,6 +189,63 @@ function Heart03() {
   );
 }
 
+function Clock04() {
+  const [angle, setAngle] = useState(48);
+  const [stopped, setStopped] = useState(0);
+  const [holding, setHolding] = useState(false);
+  const hold = useHold((delta) => {
+    setStopped((value) => value + delta);
+  });
+  const held = hold.holding;
+  if (held !== holding) {
+    setHolding(held);
+    if (held) setStopped(0);
+  }
+  useEffect(() => {
+    if (held) return;
+    const timer = setInterval(() => setAngle((value) => value + 6), 1000);
+    return () => clearInterval(timer);
+  }, [held]);
+  return (
+    <div className="g-clock">
+      <button type="button" {...hold.bind} aria-label="Maintenir pour arrêter le temps" data-held={held}>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="2" y="2" width="196" height="196" rx="16" fill="#12110a" />
+          <circle cx="100" cy="100" r="86" fill="#f4f3ea" />
+          {Array.from({ length: 60 }, (_, i) => (
+            <line
+              key={i}
+              x1="100"
+              x2="100"
+              y1="19"
+              y2={i % 5 ? 25 : 37}
+              stroke="#12110a"
+              strokeWidth={i % 5 ? 1.6 : 5}
+              transform={`rotate(${i * 6} 100 100)`}
+            />
+          ))}
+          <line x1="100" y1="112" x2="100" y2="56" stroke="#12110a" strokeWidth="8" transform="rotate(34 100 100)" />
+          <line x1="100" y1="114" x2="100" y2="34" stroke="#12110a" strokeWidth="6" transform="rotate(48 100 100)" />
+          <g transform={`rotate(${angle} 100 100)`}>
+            <line x1="100" y1="122" x2="100" y2="42" stroke="#ec9050" strokeWidth="3" />
+            <circle cx="100" cy="42" r="6" fill="#ec9050" />
+          </g>
+          <circle cx="100" cy="100" r="5" fill="#ec9050" />
+        </svg>
+      </button>
+      <p className="g-status">
+        {held
+          ? `${stopped.toFixed(1).replace(".", ",")} s`
+          : stopped >= 5
+            ? `Tu as arrêté le temps ${stopped.toFixed(1).replace(".", ",")} secondes.`
+            : stopped > 0
+              ? "Encore un peu. Rien ne presse ici."
+              : "Garde le doigt sur l'horloge."}
+      </p>
+    </div>
+  );
+}
+
 const gestures: Record<string, { title: string; text: string; node: React.ReactNode }> = {
   "01": {
     title: "Fais une promesse",
@@ -160,6 +261,11 @@ const gestures: Record<string, { title: string; text: string; node: React.ReactN
     title: "À quel rythme bat ton cœur ?",
     text: "Huit coups suffisent pour le savoir.",
     node: <Heart03 />,
+  },
+  "04": {
+    title: "Arrête le temps",
+    text: "Au Street Art Museum, tout débordait autour de cette horloge. Tiens-la cinq secondes.",
+    node: <Clock04 />,
   },
 };
 

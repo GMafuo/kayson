@@ -1,0 +1,15 @@
+/* Page 04, « Amsterdam » : vert olive, orange et crème, comme les pages 28 à 33 du livre. */
+.am { height: 440svh; }
+.am-stage { color: #f1ecdc; background: radial-gradient(110% 75% at 50% 48%, #7b7d45, #5d5f32 55%, #45472a); }
+.am-stage .am-titre { position: absolute; z-index: 0; inset: 62px 0 auto; margin: 0; text-align: center; text-transform: uppercase; color: #ec9050; font-size: min(20vw, 26svh); line-height: 1; white-space: nowrap; transform-origin: 50% 0; scale: 1 2; }
+/* La phrase encadre l'horloge : au-dessus puis au-dessous sur téléphone, à gauche puis à droite en large. */
+.am-stage .pp-say { left: 0; right: 0; max-width: none; margin: 0; text-align: center; font-size: min(11vw, 8svh); line-height: 1.1; }
+.am-stage .am-0 { top: 13svh; }
+.am-stage .am-1 { top: auto; bottom: 11svh; }
+
+@media (min-aspect-ratio: 1/1) {
+  .am-stage .am-titre { top: 9svh; font-size: min(20vw, 46svh); scale: 1 1.2; }
+  .am-stage .pp-say { inset: 0 auto; width: 32vw; height: fit-content; margin-block: auto; font-size: min(6vw, 13svh); }
+  .am-stage .am-0 { left: 2vw; }
+  .am-stage .am-1 { left: auto; right: 2vw; }
+}
