@@ -288,6 +288,69 @@ function Stairs06() {
   );
 }
 
+function Boarding07() {
+  const [name, setName] = useState("");
+  const [passenger, setPassenger] = useState("");
+  return (
+    <div className="g-boarding">
+      {passenger ? (
+        <div className="g-pass" aria-live="polite">
+          <p className="g-pass-head">
+            Carte d&apos;embarquement <span>ATT-07</span>
+          </p>
+          <dl>
+            <div className="is-wide">
+              <dt>Passager</dt>
+              <dd>{passenger}</dd>
+            </div>
+            <div>
+              <dt>Départ</dt>
+              <dd>Ici</dd>
+            </div>
+            <div>
+              <dt>Arrivée</dt>
+              <dd>Inconnue</dd>
+            </div>
+            <div>
+              <dt>Siège</dt>
+              <dd>À côté</dd>
+            </div>
+            <div>
+              <dt>Statut</dt>
+              <dd className="g-blink">En vol</dd>
+            </div>
+          </dl>
+          <span className="g-bars" aria-hidden="true" />
+          <button type="button" className="st-quiet" onClick={() => setPassenger("")}>
+            Changer de passager
+          </button>
+        </div>
+      ) : (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!name.trim()) return;
+            setPassenger(name.trim());
+          }}
+        >
+          <label htmlFor="passenger">Nom du passager</label>
+          <input
+            id="passenger"
+            maxLength={24}
+            autoComplete="given-name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            required
+          />
+          <button type="submit" className="st-button">
+            Embarquer
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
 const gestures: Record<string, { title: string; text: string; node: React.ReactNode }> = {
   "01": {
     title: "Fais une promesse",
@@ -313,6 +376,11 @@ const gestures: Record<string, { title: string; text: string; node: React.ReactN
     title: "Monte jusqu'au toit",
     text: "Pas d'ascenseur. Quelqu'un t'attend en haut.",
     node: <Stairs06 />,
+  },
+  "07": {
+    title: "Embarque",
+    text: "Le vol ATT-07 est déjà en l'air, mais il reste une place.",
+    node: <Boarding07 />,
   },
 };
 

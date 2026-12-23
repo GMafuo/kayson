@@ -69,6 +69,20 @@ export const chapitre06: StudioEntry = {
   video: null,
 };
 
+export const chapitre07: StudioEntry = {
+  id: "07",
+  path: "/studio/07",
+  label: "Studio 07",
+  title: "Atterrissage",
+  bookPage: 51,
+  background: "#2d4796",
+  foreground: "#f4f5ff",
+  accent: "#f3f4b0",
+  videoTitle: "Comment j'ai créé le son",
+  video: null,
+  listen: "https://open.spotify.com/album/7g6AVJgxwQW3cdAbotto85",
+};
+
 /** Page en attente : « Bientôt disponible ». */
 export type PlaceholderEntry = {
   id: string;

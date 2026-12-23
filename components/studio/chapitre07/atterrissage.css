@@ -1,0 +1,17 @@
+/* Page 07, « Atterrissage » : bleu, violet et papier jaune pâle, comme l'avion imprimé du livre. */
+.at { height: 400svh; }
+.at-stage { color: #f4f4b9; background: #5855cc; }
+/* Le titre en texte n'apparaît que le temps du chargement, ou sans 3D. */
+.at-stage .at-titre { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; text-transform: uppercase; font-size: min(22vw, 34svh); line-height: 1.05; transition: opacity 0.3s; }
+.at-stage canvas[data-ready] ~ .at-titre { opacity: 0; }
+/* Les paroles sur un bandeau bleu, comme dans le livre. */
+.at-stage .pp-say { left: 0; right: 0; max-width: none; margin: 0; text-align: center; font-size: min(8.6vw, 9svh, 76px); line-height: 1; }
+.at-stage b { display: inline-block; padding: 0.24em 0.5em 0.28em; background: #2d4796; font-weight: 400; }
+.at-stage .pp-hint { bottom: 8px; }
+.at-stage .pp-hint b { font-weight: 700; padding: 0.2em 0.6em; }
+.at-stage .pp-say { top: auto; bottom: 13svh; }
+
+@media (min-aspect-ratio: 1/1) {
+  .at-stage .pp-say { top: auto; bottom: 4svh; height: auto; font-size: min(5vw, 9svh, 76px); }
+}
+[data-chapter="07"] .c3-home { top: 10px; padding: 10px 14px; background: #2d4796; color: #f4f4b9; }
