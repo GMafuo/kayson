@@ -50,6 +50,7 @@ export default function PressePage() {
       </dl>
       <section className="k-photos">
         <h2>Photos</h2>
+        <p>Photos : Kayson</p>
         <ul>
           {photos.map((photo) => (
             <li key={photo.src}>

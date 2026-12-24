@@ -44,6 +44,7 @@
 .k-reperes .k-note { grid-column: 1 / -1; }
 .k-reperes .k-note-text { font-size: 15px; font-weight: 400; color: var(--soft); }
 .k-photos { background: #fff; padding: clamp(64px, 11vh, 110px) var(--pad); }
+.k-photos p { margin-top: 10px; color: var(--soft); }
 .k-photos ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
 .k-photos img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
 
