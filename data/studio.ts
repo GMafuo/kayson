@@ -159,11 +159,17 @@ export const studioEntries: PlaceholderEntry[] = [
   { id: "12", label: "Studio 12", background: "#FFFCF4", foreground: "#1A1A1A" },
 ];
 
-export const coverEntry: PlaceholderEntry = {
+export const coverEntry: StudioEntry = {
   id: "cover",
-  label: "Making-of",
-  background: "#C94E00",
-  foreground: "#FFFCF4",
+  path: "/cover",
+  label: "Coulisses",
+  title: "Cover",
+  bookPage: 68,
+  background: "#c94f17",
+  foreground: "#140a05",
+  accent: "#fff6ec",
+  videoTitle: "Comment j'ai créé la cover",
+  video: null,
 };
 
 export function getStudioEntry(id: string) {

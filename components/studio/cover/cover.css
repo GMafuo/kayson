@@ -1,0 +1,17 @@
+/* Page « Cover » : le mur de verre de la photo, puis l'orange de la couverture du livre. */
+.cv { height: 430svh; }
+.cv-stage { background: #0b0d0d; color: #fff6ec; }
+.cv-carte { position: absolute; z-index: 4; inset: 0; margin: auto; width: min(84vw, 56svh); height: fit-content; visibility: hidden; }
+/* Le cadre de la photo est une brique : un bord de verre épais, clair en haut et sombre en bas. */
+.cv-verre { padding: 5%; border-radius: 7%; background: linear-gradient(150deg, #dfe9e6 0%, #8fa19d 22%, #5d6d6a 55%, #a9bab6 82%, #eef5f3 100%); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55), inset 0 0 26px rgb(8 20 18 / 0.55), 0 30px 80px rgb(0 0 0 / 0.65); }
+.cv-verre img { display: block; width: 100%; height: auto; max-height: 72svh; object-fit: cover; border-radius: 3%; box-shadow: 0 0 0 2px rgb(20 34 32 / 0.55), 0 0 12px rgb(0 0 0 / 0.5); }
+.cv-carte figcaption { margin-top: 0.55em; text-align: center; font-size: min(8.4vw, 6.4svh, 56px); line-height: 1.14; text-wrap: balance; text-shadow: 0 2px 22px #000, 0 0 4px rgb(0 0 0 / 0.7); }
+.cv-ombre { position: absolute; z-index: 4; inset: 0; visibility: hidden; background: linear-gradient(180deg, rgb(8 3 2 / 0.86) 0%, rgb(8 3 2 / 0.6) 24%, transparent 44%); }
+.cv-stage .pp-say { text-shadow: 0 2px 26px rgb(0 0 0 / 0.75), 0 0 5px rgb(0 0 0 / 0.55); }
+[data-chapter="cover"] .c3-home { color: #fff6ec; }
+
+@media (min-aspect-ratio: 1/1) {
+  .cv-carte { display: grid; grid-template-columns: 62svh minmax(0, 1fr); gap: 5vw; align-items: center; width: min(88vw, 118svh); }
+  .cv-carte figcaption { margin: 0; text-align: left; font-size: min(5vw, 11svh, 84px); }
+  .cv-ombre { background: linear-gradient(90deg, rgb(8 3 2 / 0.82) 0%, rgb(8 3 2 / 0.55) 30%, transparent 52%); }
+}
