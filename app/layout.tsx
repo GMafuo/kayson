@@ -27,22 +27,22 @@ export const metadata: Metadata = {
     template: "%s | Kayson",
   },
   description:
-    "Site officiel de Kayson, artiste indépendant originaire de Chartres, entre pop moderne, émotions sincères et influences R&B contemporaines.",
+    "Site officiel de Kayson, auteur-compositeur-interprète pop et R&B originaire de Chartres. Musique, histoire, presse et contact.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Kayson | Artiste pop & R&B - Site officiel",
     description:
-      "Découvrez l'univers de Kayson, sa discographie et ses liens officiels.",
+      "Chansons pop et R&B. Musique, histoire, presse et contact.",
     url: siteUrl,
     siteName: "Kayson",
     images: [
       {
-        url: "/kayson-figma/hero-image.jpg",
+        url: "/accueil/partage.jpg",
         width: 1200,
-        height: 820,
-        alt: "Kayson portfolio",
+        height: 630,
+        alt: "Kayson en manteau noir et cravate, en noir et blanc",
       },
     ],
     locale: "fr_FR",
@@ -57,12 +57,12 @@ const artistJsonLd = {
   name: "Kayson",
   alternateName: "Kayson Cassiaux",
   url: siteUrl,
-  image: `${siteUrl}/kayson-figma/hero-image.jpg`,
+  image: `${siteUrl}/accueil/manteau-hd.jpg`,
   jobTitle: "Auteur-compositeur-interprète",
   description:
     "Kayson est un auteur-compositeur-interprète pop et R&B indépendant originaire de Chartres.",
   nationality: { "@type": "Country", name: "France" },
-  homeLocation: { "@type": "Place", name: "Chartres, France" },
+  birthPlace: { "@type": "Place", name: "Chartres, France" },
   sameAs: [
     artistLinks.spotify,
     artistLinks.deezer,

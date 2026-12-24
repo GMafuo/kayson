@@ -36,5 +36,8 @@ export const pressArticles = [
 
 export const siteRoutes = [
   { path: "", priority: 1 },
+  { path: "/artiste", priority: 0.8 },
+  { path: "/musique", priority: 0.8 },
+  { path: "/presse", priority: 0.6 },
   { path: "/mentions-legales", priority: 0.2 },
 ];

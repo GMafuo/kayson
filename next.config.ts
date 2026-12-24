@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // 90 : les photos sombres, où la compression se voit
+    qualities: [75, 90],
     remotePatterns: [new URL("https://cdn-images.dzcdn.net/images/cover/**")],
   },
 };
