@@ -1,0 +1,13 @@
+/* Page 12 : le livre se rembobine sur la couleur de chaque chapitre, puis se ferme sur le papier crème. */
+.lv { height: 400svh; }
+.lv-stage { background: #e2511b; color: #15120e; }
+.lv-num { position: absolute; z-index: 4; top: max(9svh, 58px); left: 0; right: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: min(39vw, 25svh); line-height: 1; color: var(--encre, #fff6ec); transition: color 0.25s; pointer-events: none; }
+.lv-num span { display: block; transform: scaleY(1.15); }
+.lv-stage .pp-say { max-width: none; text-align: center; font-size: min(12vw, 8svh, 84px); }
+[data-chapter="12"] .c3-home { color: #fff6ec; }
+
+@media (min-aspect-ratio: 1/1) {
+  .lv-num { top: 50%; transform: translateY(-50%); padding-inline: 1.5vw; display: flex; justify-content: space-between; font-size: min(17vw, 46svh); }
+  .lv-num span { width: 1.05em; transform: scaleY(1.4); }
+  .lv-stage .pp-say { left: var(--pad); right: auto; max-width: 4.4em; text-align: left; font-size: min(6vw, 13svh, 96px); }
+}

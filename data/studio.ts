@@ -137,6 +137,19 @@ export const chapitre10: StudioEntry = {
   listen: "https://open.spotify.com/album/2u2uSMawqcAQEr6URVDRS9",
 };
 
+export const chapitre12: StudioEntry = {
+  id: "12",
+  path: "/studio/12",
+  label: "Studio 12",
+  title: "Mosaïque",
+  bookPage: 72,
+  background: "#fffaf0",
+  foreground: "#15120e",
+  accent: "#e2511b",
+  videoTitle: "Les coulisses du livre",
+  video: null,
+};
+
 /** Page en attente : « Bientôt disponible ». */
 export type PlaceholderEntry = {
   id: string;
