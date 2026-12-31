@@ -197,6 +197,9 @@ function start(canvas: HTMLCanvasElement, stage: HTMLElement, images: HTMLImageE
   let frame = 0;
   let slow = 0;
   let count = 0;
+  let before = 0;
+  let sharp = 1;
+  let fixed = false;
   function loop(now: number) {
     const gap = now - last;
     const delta = Math.min(0.05, Math.max(0, gap / 1000));
@@ -211,10 +214,18 @@ function start(canvas: HTMLCanvasElement, stage: HTMLElement, images: HTMLImageE
     if (gap < 250) {
       slow += gap;
       if (++count === 40) {
-        if (slow / count > 23 && quality > 0.5) {
-          quality = Math.max(0.5, quality * 0.82);
+        const pace = slow / count;
+        if (before && pace > before * 0.92) {
+          // Baisser n'a rien changé : l'écran est bridé (économie d'énergie). On rend la netteté et on n'y touche plus.
+          quality = sharp;
+          fixed = true;
           resize();
-        }
+        } else if (!fixed && pace > 23 && quality > 0.5) {
+          sharp = quality;
+          quality = Math.max(0.5, quality * 0.7);
+          resize();
+          before = pace;
+        } else before = 0;
         slow = count = 0;
       }
     }
@@ -231,7 +242,7 @@ function start(canvas: HTMLCanvasElement, stage: HTMLElement, images: HTMLImageE
     cancelAnimationFrame(frame);
     if (!entries[entries.length - 1].isIntersecting) return;
     last = performance.now();
-    slow = count = 0;
+    slow = count = before = 0;
     frame = requestAnimationFrame(loop);
   });
   seen.observe(stage);
