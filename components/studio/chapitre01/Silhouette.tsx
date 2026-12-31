@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { partage } from "./partage";
 
 // Le personnage 3D et sa chute viennent de Blender : 3d/chute/ (modele.py, animation.py).
 // corps.bin contient le maillage et, pour chaque image, la rotation de chaque os.
@@ -72,11 +73,11 @@ void main() {
   vec3 n = normalize(vNormal);
   float facing = max(0., -dot(n, normalize(vEye)));
   float edge = pow(1. - facing, 2.6);
-  // Presque noir : un contre-jour chaud dessine juste les volumes.
+  // Contre-jour : une silhouette noire, avec juste un filet de lumière sur les bords.
   float back = max(0., dot(n, normalize(vec3(-.45, .35, .82))));
   float side = max(0., dot(n, normalize(vec3(.75, -.1, -.2))));
   float skin = vKind < 1.5 ? 1. : vKind < 2.5 ? .7 : .6;
-  float light = .0016 + skin * (back * (.006 + .16 * edge) + side * .06 * edge);
+  float light = .0014 + skin * (back * (.0012 + .15 * edge * edge) + side * .03 * edge * edge);
   // L'intérieur du jean reste dans l'ombre.
   if (!gl_FrontFacing) light = .0012;
   gl_FragColor = vec4(pow(vec3(1., .93, .87) * light, vec3(1. / 2.2)), 1.);
@@ -135,6 +136,8 @@ function start(canvas: HTMLCanvasElement, data: ArrayBuffer, body: HTMLElement) 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const amounts = os.map(({ nom }) => sway[nom.split(".")[0]] ?? 0);
   const matrices = new Float32Array(os.length * 12);
+  partage.data = data;
+  partage.matrices = matrices;
   const world: Quat[] = [];
   const heads: number[][] = [];
   const target = () => Math.min(1, Math.max(0, Number(body.dataset.chute ?? 0)));
@@ -243,6 +246,7 @@ function start(canvas: HTMLCanvasElement, data: ArrayBuffer, body: HTMLElement) 
     cancelAnimationFrame(frame);
     sizes.disconnect();
     seen.disconnect();
+    partage.data = partage.matrices = null;
   };
 }
 

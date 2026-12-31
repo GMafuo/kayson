@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
+import { Decor } from "./Decor";
 import { Mains } from "./Mains";
 import { Silhouette } from "./Silhouette";
 
@@ -50,6 +51,10 @@ export function Chute() {
         timeline.to(line, { yPercent: -420 - index * 60, duration: 1.5 - index * 0.12, ease: "power1.in" }, 0.1 + index * 0.14);
       });
       timeline.to(".ch-hint", { opacity: 0, duration: 0.25 }, 0);
+
+      // Le décor suit le même temps que la chute.
+      const world = { at: 0 };
+      timeline.to(world, { at: 9.05, duration: 9.05, onUpdate: () => stage.setAttribute("data-monde", world.at.toFixed(4)) }, 0);
 
       const body = ".ch-body";
       if (!still) {
@@ -99,6 +104,7 @@ export function Chute() {
   return (
     <section className="ch" ref={root}>
       <div className="ch-stage">
+        <Decor />
         <div className="ch-title" aria-hidden="true">
           <span>NE</span>
           <span>T&apos;INQUIÈTE</span>

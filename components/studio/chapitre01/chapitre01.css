@@ -10,6 +10,8 @@
 .c1-chute .g-promise > img { filter: invert(1) brightness(0.88); }
 .ch { height: 697svh; }
 .ch-stage { --stretch: 1; background: var(--bg); position: sticky; top: 0; height: 100svh; min-height: 320px; overflow: hidden; }
+.ch-decor { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease-out; }
+.ch-decor[data-ready] { opacity: 1; }
 .ch-title { position: absolute; inset: 52px var(--pad) auto; font-family: var(--font-archivo), Arial, sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; font-size: min(12.3vw, 19svh); }
 .ch-title span { display: block; width: max-content; }
 .ch-title span:nth-child(3) { margin-left: auto; }
